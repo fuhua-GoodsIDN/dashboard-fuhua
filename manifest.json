@@ -4,14 +4,20 @@
   "description": "Portal Dashboard Terpadu Ekosistem Aplikasi Fuhua Goods",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#17181B",
-  "theme_color": "#17181B",
+  "background_color": "#16171A",
+  "theme_color": "#16171A",
   "icons": [
     {
-      "src": "assets/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "assets/images/logo-fuhua-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/logo-fuhua.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
