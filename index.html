@@ -7,15 +7,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Portal Dashboard Web Resmi Fuhua Goods — Akses langsung ke Asset Manager, Arsip Digital, IT Ticketing, Job Application, Datacenter, dan IT Inventory DNS System.">
-  <title>Fuhua Dashboard — Enterprise Application Portal</title>
+  <title>Fuhua Dashboard — Portal Aplikasi Perusahaan</title>
   <link rel="icon" type="image/png" href="assets/images/logo-fuhua-icon.png">
   <link rel="apple-touch-icon" href="assets/images/logo-fuhua-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="icon" type="image/png" href="./favicon.png">
 </head>
 <body>
   <!-- Subtle ambient canvas backdrop -->
@@ -31,7 +30,7 @@
           </span>
           <span class="brand-text">
             <span class="brand-name">FUHUA<span class="brand-dot">.</span></span>
-            <span class="brand-sub">Enterprise Dashboard</span>
+            <span class="brand-sub" data-i18n="brandSub">Enterprise Dashboard</span>
           </span>
         </a>
       </div>
@@ -55,17 +54,23 @@
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </div>
 
-      <!-- Right Controls: Direct / New Tab Switch + Live Status Clock -->
+      <!-- Right Controls: Language Switcher + Direct/New Tab Switch + Live Clock -->
       <div class="top-controls">
-        <label class="tab-toggle" title="Aktifkan untuk membuka aplikasi di tab browser baru">
+        <div class="lang-switcher" role="group" aria-label="Language selector / Pilih Bahasa / 语言选择">
+          <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" title="简体中文">中文</button>
+        </div>
+
+        <label class="tab-toggle" id="tabToggleLabel" title="Aktifkan untuk membuka aplikasi di tab browser baru">
           <input type="checkbox" id="newTabToggle" aria-label="Buka aplikasi di tab baru">
           <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
-          <span class="toggle-label">Tab Baru</span>
+          <span class="toggle-label" data-i18n="newTabLabel">Tab Baru</span>
         </label>
 
         <div class="status-pill" aria-live="polite">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span class="status-count">6 Aplikasi</span>
+          <span class="status-count" data-i18n="statusCount">6 Aplikasi</span>
           <span class="status-sep" aria-hidden="true">·</span>
           <time id="liveClock" class="live-clock">--:--</time>
         </div>
@@ -75,8 +80,8 @@
     <!-- Search Empty State (only visible if search finds 0 apps) -->
     <div id="searchEmpty" class="search-empty" hidden role="status">
       <div class="search-empty-inner">
-        <p>Tidak ditemukan aplikasi untuk "<strong id="searchQueryEcho"></strong>".</p>
-        <button type="button" id="resetFilterBtn" class="reset-btn">Tampilkan Semua Aplikasi</button>
+        <p><span data-i18n="searchEmptyPrefix">Tidak ditemukan aplikasi untuk</span> "<strong id="searchQueryEcho"></strong>".</p>
+        <button type="button" id="resetFilterBtn" class="reset-btn" data-i18n="resetFilter">Tampilkan Semua Aplikasi</button>
       </div>
     </div>
 
@@ -99,14 +104,14 @@
         <div class="card-top-row">
           <div class="app-eyebrow">
             <span class="app-num">01</span>
-            <span>Operasional</span>
+            <span data-i18n="catOperasional">Operasional</span>
           </div>
           <span class="arrow-circle" aria-hidden="true">
             <svg viewBox="0 0 18 18" fill="none"><path d="M5.25 12.75 12.75 5.25M6.75 5.25h6v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
 
-        <h2 class="asset-title">Asset Manager Fuhua</h2>
+        <h2 class="asset-title" data-i18n="app1Title">Asset Manager Fuhua</h2>
 
         <div class="stacked-rows" aria-hidden="true">
           <div class="pill-row">
@@ -118,7 +123,7 @@
               </svg>
             </span>
             <span class="pill-row-text">
-              <strong>Kelola Aset &amp; Inventaris</strong>
+              <strong data-i18n="app1Row1">Kelola Aset &amp; Inventaris</strong>
               <small>assetmanager.fuhuagoods.com</small>
             </span>
             <svg class="row-chev" viewBox="0 0 16 16" fill="none"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -134,8 +139,8 @@
               </svg>
             </span>
             <span class="pill-row-text">
-              <strong>Audit &amp; Pelacakan QR</strong>
-              <small>Real-time Asset Tracking</small>
+              <strong data-i18n="app1Row2">Audit &amp; Pelacakan QR</strong>
+              <small data-i18n="app1Row2Sub">Real-time Asset Tracking</small>
             </span>
             <svg class="row-chev" viewBox="0 0 16 16" fill="none"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
@@ -148,22 +153,21 @@
               </svg>
             </span>
             <span class="pill-row-text">
-              <strong>Export &amp; Import</strong>
-              <small>Terintegrasi Fuhua Goods</small>
+              <strong data-i18n="app1Row3">Export &amp; Import</strong>
+              <small data-i18n="app1Row3Sub">Terintegrasi Fuhua Goods</small>
             </span>
             <svg class="row-chev" viewBox="0 0 16 16" fill="none"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
         </div>
 
         <span class="cta-green-btn">
-          <span>Buka Asset Manager</span>
+          <span data-i18n="app1Cta">Buka Asset Manager</span>
           <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 9h10.5M9.75 4.5 14.25 9l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
       </a>
 
       <!-- =========================================================
            COL 2 TOP — BRAND HERO CARD
-           (Mirrors Reference: "Smart Banking Smart Living" + Green Arc + 3D Bell)
            ========================================================= -->
       <section class="bento-card card-hero" style="--delay: 25ms" aria-label="Fuhua Smart Portal Overview">
         <!-- Sweeping pastel green ribbon matching reference -->
@@ -184,18 +188,17 @@
         </div>
 
         <div class="hero-content">
-          <span class="hero-kicker">PT. FUHUA TRAVEL GOODS INDONESIA</span>
-          <h1 class="hero-headline">
+          <span class="hero-kicker" data-i18n="heroKicker">PT. FUHUA TRAVEL GOODS INDONESIA</span>
+          <h1 class="hero-headline" data-i18n-html="heroHeadlineHtml">
             Smart Fuhua Portal<br>
             One Workspace
           </h1>
-          <p class="hero-caption">Klik aplikasi untuk akses langsung ke sistem resmi.</p>
+          <p class="hero-caption" data-i18n="heroCaption">Klik aplikasi untuk akses langsung ke sistem resmi.</p>
         </div>
       </section>
 
       <!-- =========================================================
            COL 3 TOP — APP #4: JOB APPLICATION FUHUA
-           (Mirrors Reference: Tall Crisp White Studio Portrait Card)
            ========================================================= -->
       <a
         href="https://jobapplication.fuhuagoods.com/"
@@ -216,7 +219,7 @@
         <div class="photo-top-bar">
           <span class="glass-chip">
             <span class="app-num">04</span>
-            <span>HR &amp; Karir</span>
+            <span data-i18n="catHrKarir">HR &amp; Karir</span>
           </span>
           <span class="arrow-circle arrow-light" aria-hidden="true">
             <svg viewBox="0 0 18 18" fill="none"><path d="M5.25 12.75 12.75 5.25M6.75 5.25h6v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -234,13 +237,13 @@
               </svg>
             </span>
             <div class="dock-meta">
-              <h2 class="dock-title">Job Application Fuhua</h2>
-              <p class="dock-sub">Portal Rekrutmen &amp; Seleksi Karir</p>
+              <h2 class="dock-title" data-i18n="app4Title">Job Application Fuhua</h2>
+              <p class="dock-sub" data-i18n="app4Sub">Portal Rekrutmen &amp; Seleksi Karir</p>
               <span class="dock-domain">jobapplication.fuhuagoods.com</span>
             </div>
           </div>
           <span class="cta-green-btn cta-sm">
-            <span>Buka Job Application</span>
+            <span data-i18n="app4Cta">Buka Job Application</span>
             <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 9h10.5M9.75 4.5 14.25 9l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
@@ -248,7 +251,6 @@
 
       <!-- =========================================================
            COL 4 TOP — APP #2: ARSIP DIGITAL FUHUA
-           (Mirrors Reference: Landscape Sunlit Modern Office Photo Card)
            ========================================================= -->
       <a
         href="https://arsipdigital.fuhuagoods.com/"
@@ -270,7 +272,7 @@
         <div class="photo-top-bar">
           <span class="glass-chip chip-on-photo">
             <span class="app-num">02</span>
-            <span>Arsip</span>
+            <span data-i18n="catArsip">Arsip</span>
           </span>
           <span class="arrow-circle arrow-light" aria-hidden="true">
             <svg viewBox="0 0 18 18" fill="none"><path d="M5.25 12.75 12.75 5.25M6.75 5.25h6v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -288,12 +290,12 @@
               </svg>
             </span>
             <div class="dock-meta">
-              <h2 class="dock-title">Arsip Digital Fuhua</h2>
+              <h2 class="dock-title" data-i18n="app2Title">Arsip Digital Fuhua</h2>
               <span class="dock-domain">arsipdigital.fuhuagoods.com</span>
             </div>
           </div>
           <span class="cta-green-btn cta-xs">
-            <span>Buka Arsip Digital</span>
+            <span data-i18n="app2Cta">Buka Arsip Digital</span>
             <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 9h10.5M9.75 4.5 14.25 9l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
@@ -301,7 +303,6 @@
 
       <!-- =========================================================
            COL 4 MID — APP #6: IT INVENTORY DNS SYSTEM
-           (Mirrors Reference: "Total Ads 725K +15%" Green Sparkline Card)
            ========================================================= -->
       <a
         href="https://fuhuaapi.dns-software.com"
@@ -316,11 +317,11 @@
           <div class="dns-header-left">
             <div class="app-eyebrow">
               <span class="app-num">06</span>
-              <span>API &amp; DNS</span>
+              <span data-i18n="catApiDns">API &amp; DNS</span>
             </div>
             <span class="sync-pill">
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 9.5V2.5M3 5.5 6 2.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Live API
+              <span data-i18n="liveApi">Live API</span>
             </span>
           </div>
           <svg class="dns-trend-arrow" viewBox="0 0 36 24" fill="none" aria-hidden="true">
@@ -330,7 +331,7 @@
 
         <div class="dns-main-row">
           <div class="dns-body">
-            <h2 class="dns-title">IT Inventory DNS</h2>
+            <h2 class="dns-title" data-i18n="app6Title">IT Inventory DNS</h2>
             <span class="dns-domain">fuhuaapi.dns-software.com</span>
           </div>
 
@@ -350,19 +351,17 @@
         </div>
 
         <span class="cta-green-btn cta-xs">
-          <span>Buka IT Inventory DNS</span>
+          <span data-i18n="app6Cta">Buka IT Inventory DNS</span>
           <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 9h10.5M9.75 4.5 14.25 9l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
       </a>
 
       <!-- =========================================================
            COL 1 MIDDLE — 2x2 INTERACTIVE GREEN-ICON CATEGORY TILES
-           (Mirrors Reference: 4 White Rounded Square Tiles w/ Layered Green Icons)
            ========================================================= -->
       <section class="mini-tiles-cluster" style="--delay: 110ms" aria-label="Filter Kategori Aplikasi">
         <button type="button" class="bento-card mini-tile is-active" data-filter="all" aria-pressed="true">
           <span class="mini-tile-icon" aria-hidden="true">
-            <!-- Layered Green Storefront / Hub Icon -->
             <svg viewBox="0 0 44 44" fill="none">
               <defs>
                 <linearGradient id="mt1" x1="6" y1="8" x2="38" y2="38" gradientUnits="userSpaceOnUse">
@@ -376,12 +375,11 @@
               <rect x="20" y="29" width="4" height="8" rx="1" fill="#2A7A14"/>
             </svg>
           </span>
-          <span class="mini-tile-label">Semua</span>
+          <span class="mini-tile-label" data-i18n="filterAll">Semua</span>
         </button>
 
         <button type="button" class="bento-card mini-tile" data-filter="operasional" aria-pressed="false">
           <span class="mini-tile-icon" aria-hidden="true">
-            <!-- Layered Green Calendar / Asset Schedule Icon -->
             <svg viewBox="0 0 44 44" fill="none">
               <rect x="7" y="10" width="30" height="27" rx="5" fill="#2D8315"/>
               <rect x="7" y="10" width="30" height="8.5" rx="4" fill="#63C835"/>
@@ -394,12 +392,11 @@
               <rect x="19.5" y="29" width="12.5" height="4.5" rx="1.2" fill="#FFFFFF"/>
             </svg>
           </span>
-          <span class="mini-tile-label">Aset</span>
+          <span class="mini-tile-label" data-i18n="filterAsset">Aset</span>
         </button>
 
         <button type="button" class="bento-card mini-tile" data-filter="it-infra" aria-pressed="false">
           <span class="mini-tile-icon" aria-hidden="true">
-            <!-- Layered Green Terminal / System Window Icon -->
             <svg viewBox="0 0 44 44" fill="none">
               <rect x="6" y="10" width="26" height="20" rx="4" fill="#77D448"/>
               <rect x="6" y="10" width="26" height="6" rx="3" fill="#267311"/>
@@ -410,12 +407,11 @@
               <rect x="19.5" y="27.8" width="14" height="2.4" rx="1.2" fill="#B5EC8F"/>
             </svg>
           </span>
-          <span class="mini-tile-label">IT &amp; Infra</span>
+          <span class="mini-tile-label" data-i18n="filterIt">IT &amp; Infra</span>
         </button>
 
         <button type="button" class="bento-card mini-tile" data-filter="hr-arsip" aria-pressed="false">
           <span class="mini-tile-icon" aria-hidden="true">
-            <!-- Layered Green Mobile / Digital Docs Card Icon -->
             <svg viewBox="0 0 44 44" fill="none">
               <rect x="19" y="7" width="17" height="30" rx="4.5" fill="#1F6610"/>
               <rect x="21.5" y="10" width="12" height="22" rx="2.5" fill="#9EE271"/>
@@ -424,13 +420,12 @@
               <rect x="11" y="24" width="12" height="2" rx="1" fill="#DCF6CA"/>
             </svg>
           </span>
-          <span class="mini-tile-label">HR &amp; Arsip</span>
+          <span class="mini-tile-label" data-i18n="filterHr">HR &amp; Arsip</span>
         </button>
       </section>
 
       <!-- =========================================================
            COL 2 BOTTOM — APP #5: DATACENTER FUHUA
-           (Mirrors Reference: Signature Tall Lime-Green Hand & Device Card)
            ========================================================= -->
       <a
         href="https://datacenter.fuhuagoods.com/"
@@ -453,20 +448,20 @@
           <div class="dc-meta-top">
             <span class="dc-badge">
               <span class="app-num">05</span>
-              <span>Infrastruktur</span>
+              <span data-i18n="catInfra">Infrastruktur</span>
             </span>
             <span class="arrow-circle arrow-dc" aria-hidden="true">
               <svg viewBox="0 0 18 18" fill="none"><path d="M5.25 12.75 12.75 5.25M6.75 5.25h6v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </div>
-          <h2 class="dc-title">Datacenter Fuhua</h2>
+          <h2 class="dc-title" data-i18n="app5Title">Datacenter Fuhua</h2>
           <p class="dc-domain">datacenter.fuhuagoods.com</p>
         </div>
 
         <div class="datacenter-footer">
           <span class="cta-green-btn cta-datacenter">
             <span class="dc-dot" aria-hidden="true"></span>
-            <span>Buka Datacenter</span>
+            <span data-i18n="app5Cta">Buka Datacenter</span>
             <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 9h10.5M9.75 4.5 14.25 9l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
@@ -474,7 +469,6 @@
 
       <!-- =========================================================
            COL 1 BOTTOM — APP #3: IT TICKETING SYSTEM
-           (Mirrors Reference: "Stock Intelligence" Coral Sparkline Card)
            ========================================================= -->
       <a
         href="https://itticketing.fuhuagoods.com/"
@@ -488,16 +482,16 @@
         <div class="card-top-row">
           <div class="app-eyebrow">
             <span class="app-num">03</span>
-            <span>IT Depart</span>
+            <span data-i18n="catItDepart">IT Depart</span>
           </div>
           <span class="arrow-circle" aria-hidden="true">
             <svg viewBox="0 0 18 18" fill="none"><path d="M5.25 12.75 12.75 5.25M6.75 5.25h6v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
 
-        <h2 class="ticket-title">IT Ticketing System</h2>
+        <h2 class="ticket-title" data-i18n="app3Title">IT Ticketing System</h2>
 
-        <!-- Coral Curved Sparkline (Exact Visual Signature of Reference Bottom-Left Card) -->
+        <!-- Coral Curved Sparkline -->
         <div class="ticket-chart-wrap" aria-hidden="true">
           <svg class="sparkline-coral" viewBox="0 0 220 82" fill="none">
             <defs>
@@ -514,29 +508,28 @@
         </div>
 
         <div class="ticket-footer">
-          <span class="ticket-kpi">Helpdesk 24/7</span>
+          <span class="ticket-kpi" data-i18n="app3Kpi">Helpdesk 24/7</span>
           <span class="ticket-domain">itticketing.fuhuagoods.com</span>
         </div>
 
         <span class="cta-green-btn cta-sm">
-          <span>Buka IT Ticketing</span>
+          <span data-i18n="app3Cta">Buka IT Ticketing</span>
           <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.75 9h10.5M9.75 4.5 14.25 9l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
       </a>
 
       <!-- =========================================================
            COL 3+4 BOTTOM — WIDE ECOSYSTEM OVERVIEW & DIRECT BAR LAUNCHER
-           (Mirrors Reference: "Organic Position 54% Avg" + Dropdown + Green Vertical Bars)
            ========================================================= -->
       <section class="bento-card card-ecosystem" style="--delay: 160ms" aria-label="Ikhtisar Ekosistem dan Akses Cepat Semua Aplikasi Fuhua">
         <div class="eco-header">
           <div class="eco-title-group">
-            <h2 class="eco-title">Ekosistem Fuhua</h2>
-            <p class="eco-subtitle" id="ecoPreviewSubtitle">Pilih bar di bawah atau kartu mana saja untuk akses langsung</p>
+            <h2 class="eco-title" data-i18n="ecoTitle">Ekosistem Fuhua</h2>
+            <p class="eco-subtitle" id="ecoPreviewSubtitle" data-i18n="ecoSubAll">Pilih bar di bawah atau kartu mana saja untuk akses langsung</p>
           </div>
 
           <div class="eco-select-wrap">
-            <span class="eco-select-label" id="divisionFilterLabel">KATEGORI</span>
+            <span class="eco-select-label" id="divisionFilterLabel" data-i18n="ecoSelectLabel">KATEGORI</span>
             <div class="eco-dropdown" id="divisionDropdown">
               <button
                 type="button"
@@ -546,7 +539,7 @@
                 aria-expanded="false"
                 aria-labelledby="divisionFilterLabel divisionCurrentText"
               >
-                <span id="divisionCurrentText">Semua Aplikasi (6)</span>
+                <span id="divisionCurrentText" data-i18n="optAll">Semua Aplikasi (6)</span>
                 <span class="eco-dropdown-chev" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none">
                     <path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -554,45 +547,43 @@
                 </span>
               </button>
               <ul class="eco-dropdown-menu" id="divisionMenu" role="listbox" hidden>
-                <li role="option" data-value="all" aria-selected="true" class="eco-dropdown-opt is-selected">Semua Aplikasi (6)</li>
-                <li role="option" data-value="it-infra" aria-selected="false" class="eco-dropdown-opt">IT &amp; Infrastruktur (3)</li>
-                <li role="option" data-value="hr-arsip" aria-selected="false" class="eco-dropdown-opt">HR &amp; Arsip (2)</li>
-                <li role="option" data-value="operasional" aria-selected="false" class="eco-dropdown-opt">Operasional (1)</li>
+                <li role="option" data-value="all" aria-selected="true" class="eco-dropdown-opt is-selected" data-i18n="optAll">Semua Aplikasi (6)</li>
+                <li role="option" data-value="it-infra" aria-selected="false" class="eco-dropdown-opt" data-i18n="optIt">IT &amp; Infrastruktur (3)</li>
+                <li role="option" data-value="hr-arsip" aria-selected="false" class="eco-dropdown-opt" data-i18n="optHr">HR &amp; Arsip (2)</li>
+                <li role="option" data-value="operasional" aria-selected="false" class="eco-dropdown-opt" data-i18n="optOps">Operasional (1)</li>
               </ul>
             </div>
           </div>
         </div>
 
         <div class="eco-body">
-          <!-- Left Readout + Pill Bars (Mirrors "54 % Avg" & 3 horizontal pill indicators) -->
           <div class="eco-left">
             <div class="eco-metric" aria-live="polite">
               <span class="eco-big-num" id="ecoBigNum">6</span>
               <div class="eco-metric-unit">
-                <strong id="ecoUnitMain">Apps</strong>
-                <span id="ecoUnitSub">Online</span>
+                <strong id="ecoUnitMain" data-i18n="ecoUnitMain">Apps</strong>
+                <span id="ecoUnitSub" data-i18n="ecoUnitOnline">Online</span>
               </div>
             </div>
 
             <div class="eco-indicators" role="group" aria-label="Filter cepat divisi">
-              <button type="button" class="eco-ind-btn" data-filter="operasional" title="Filter Operasional">
+              <button type="button" class="eco-ind-btn" data-filter="operasional">
                 <span class="ind-bar"></span>
-                <span class="ind-label">Operasional</span>
+                <span class="ind-label" data-i18n="indOps">Operasional</span>
               </button>
-              <button type="button" class="eco-ind-btn is-active" data-filter="all" title="Tampilkan Semua">
+              <button type="button" class="eco-ind-btn is-active" data-filter="all">
                 <span class="ind-bar"></span>
-                <span class="ind-label">Semua Sistem</span>
+                <span class="ind-label" data-i18n="indAll">Semua Sistem</span>
               </button>
-              <button type="button" class="eco-ind-btn" data-filter="it-infra" title="Filter IT &amp; Infrastruktur">
+              <button type="button" class="eco-ind-btn" data-filter="it-infra">
                 <span class="ind-bar"></span>
-                <span class="ind-label">IT &amp; Infra</span>
+                <span class="ind-label" data-i18n="indIt">IT &amp; Infra</span>
               </button>
             </div>
           </div>
 
-          <!-- Right: 6 Interactive Green Vertical Bars (Each Bar Directly Launches an App!) -->
           <div class="eco-bars-area" id="ecoBarsContainer" aria-label="Pintasan langsung 6 aplikasi Fuhua">
-            <!-- Populated dynamically from js/apps-config.js with semantic <a> links -->
+            <!-- Populated dynamically from js/apps-config.js -->
           </div>
         </div>
       </section>
@@ -600,11 +591,12 @@
 
     <!-- Discreet Executive Footer -->
     <footer class="portal-footer" role="contentinfo">
-      <p>© <span id="footerYear">2026</span> <strong>Fuhua Goods</strong> · Portal Dashboard Aplikasi Terintegrasi</p>
-      <p class="footer-hint">Klik kartu mana saja untuk langsung menuju aplikasi tujuan</p>
+      <p>© <span id="footerYear">2026</span> <strong data-i18n="footerBrand">Fuhua Goods</strong> · <span data-i18n="footerTitle">Portal Dashboard Aplikasi Terintegrasi</span></p>
+      <p class="footer-hint" data-i18n="footerHint">Klik kartu mana saja untuk langsung menuju aplikasi tujuan</p>
     </footer>
   </div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/apps-config.js"></script>
   <script src="js/app.js"></script>
 </body>

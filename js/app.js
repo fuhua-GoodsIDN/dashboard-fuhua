@@ -1,15 +1,19 @@
 /**
  * Fuhua Enterprise Portal — Interactive Bento Dashboard Controller
- * Mengelola bar launcher dinamis, pencarian real-time, filter kategori tersinkron,
- * mode direct / tab baru, cursor spotlight, dan jam real-time.
+ * Mengelola multibahasa (ID / EN / ZH), bar launcher dinamis, pencarian real-time,
+ * filter kategori tersinkron, mode direct / tab baru, cursor spotlight, dan jam real-time.
  */
 (function () {
   'use strict';
 
   const APPS = Array.isArray(window.FUHUA_APPS) ? window.FUHUA_APPS : [];
+  const I18N = window.FUHUA_I18N || {};
   const STORAGE_KEY_NEWTAB = 'fuhua_portal_new_tab';
+  const STORAGE_KEY_LANG = 'fuhua_portal_lang';
+  const SUPPORTED_LANGS = ['id', 'en', 'zh'];
 
   const state = {
+    lang: 'id',
     category: 'all',
     query: '',
     newTab: false,
@@ -20,6 +24,7 @@
   const appCards = Array.from(document.querySelectorAll('.app-card'));
   const miniTiles = Array.from(document.querySelectorAll('.mini-tile'));
   const ecoIndBtns = Array.from(document.querySelectorAll('.eco-ind-btn'));
+  const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
   const divisionDropdown = document.getElementById('divisionDropdown');
   const divisionTrigger = document.getElementById('divisionTrigger');
   const divisionCurrentText = document.getElementById('divisionCurrentText');
@@ -40,6 +45,7 @@
   const searchQueryEcho = document.getElementById('searchQueryEcho');
   const resetFilterBtn = document.getElementById('resetFilterBtn');
   const newTabToggle = document.getElementById('newTabToggle');
+  const tabToggleLabel = document.getElementById('tabToggleLabel');
   const liveClock = document.getElementById('liveClock');
   const footerYear = document.getElementById('footerYear');
 
@@ -48,13 +54,113 @@
   const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ========================================================================
+     0. I18N HELPERS (ID / EN / ZH)
+     ======================================================================== */
+  function dict() {
+    return I18N[state.lang] || I18N.id || {};
+  }
+
+  function localized(field) {
+    if (field && typeof field === 'object') {
+      return field[state.lang] || field.id || field.en || '';
+    }
+    return String(field || '');
+  }
+
+  function loadLanguagePreference() {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY_LANG);
+      if (SUPPORTED_LANGS.includes(saved)) {
+        state.lang = saved;
+        return;
+      }
+    } catch (_) {
+      // Ignore storage restrictions
+    }
+    state.lang = 'id';
+  }
+
+  function setLanguage(nextLang, persist) {
+    if (!SUPPORTED_LANGS.includes(nextLang)) return;
+    state.lang = nextLang;
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_LANG, nextLang);
+      } catch (_) {
+        // Ignore storage restrictions
+      }
+    }
+
+    const t = dict();
+    document.documentElement.lang = t.htmlLang || nextLang;
+    if (t.pageTitle) document.title = t.pageTitle;
+
+    // Update all plain text i18n nodes
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key && typeof t[key] === 'string') {
+        el.textContent = t[key];
+      }
+    });
+
+    // Update HTML i18n nodes (e.g. hero multi-line heading)
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-html');
+      if (key && typeof t[key] === 'string') {
+        el.innerHTML = t[key];
+      }
+    });
+
+    // Update attributes (placeholders, tooltips, aria-labels)
+    if (searchInput) {
+      if (t.searchPlaceholder) searchInput.placeholder = t.searchPlaceholder;
+      if (t.searchAria) searchInput.setAttribute('aria-label', t.searchAria);
+    }
+    if (searchClear && t.searchClearAria) {
+      searchClear.setAttribute('aria-label', t.searchClearAria);
+    }
+    if (tabToggleLabel && t.newTabTitle) {
+      tabToggleLabel.title = t.newTabTitle;
+    }
+    if (newTabToggle && t.newTabTitle) {
+      newTabToggle.setAttribute('aria-label', t.newTabTitle);
+    }
+
+    // Update app card aria-labels in active language
+    appCards.forEach((card) => {
+      const app = APPS.find((item) => item.id === card.dataset.appId);
+      if (app && typeof t.openAppAria === 'function') {
+        card.setAttribute('aria-label', t.openAppAria(localized(app.name), app.domain));
+      }
+    });
+
+    // Update Language Switcher Buttons
+    langButtons.forEach((btn) => {
+      const active = btn.dataset.lang === state.lang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    // Rebuild localized bars & re-sync dropdown + readout
+    buildEcosystemBars();
+    applyLinkTargets();
+    applyFilters();
+  }
+
+  /* ========================================================================
      1. BUILD INTERACTIVE GREEN VERTICAL BARS (ECOSYSTEM LAUNCHER)
      ======================================================================== */
   function buildEcosystemBars() {
     if (!ecoBarsContainer || !APPS.length) return;
     ecoBarsContainer.innerHTML = '';
+    const t = dict();
 
     APPS.forEach((app, index) => {
+      const appName = localized(app.name);
+      const shortName = localized(app.shortName);
+      const barLabel = localized(app.barLabel) || shortName;
+
       const link = document.createElement('a');
       link.href = app.url;
       link.className = `eco-bar-item tone-${app.barTone || 'pale'}`;
@@ -62,14 +168,17 @@
       link.dataset.category = app.category;
       link.style.setProperty('--bar-h', `${app.barHeight || 72}%`);
       link.style.setProperty('--bar-idx', String(index));
-      link.setAttribute('aria-label', `Buka ${app.name} (${app.domain})`);
+      const ariaText = typeof t.openAppAria === 'function'
+        ? t.openAppAria(appName, app.domain)
+        : `${appName} (${app.domain})`;
+      link.setAttribute('aria-label', ariaText);
 
       link.innerHTML = `
-        <span class="eco-bar-tip" aria-hidden="true">${escapeHtml(app.shortName)} ↗</span>
+        <span class="eco-bar-tip" aria-hidden="true">${escapeHtml(shortName)} ↗</span>
         <span class="eco-bar-column" aria-hidden="true">
           <span class="eco-bar-num">${escapeHtml(app.number)}</span>
         </span>
-        <span class="eco-bar-label">${escapeHtml(app.barLabel || app.shortName)}</span>
+        <span class="eco-bar-label">${escapeHtml(barLabel)}</span>
       `;
 
       const handleEnter = () => {
@@ -102,7 +211,7 @@
   }
 
   /* ========================================================================
-     2. FILTERING & LIVE SEARCH LOGIC
+     2. FILTERING & LIVE MULTILINGUAL SEARCH LOGIC
      ======================================================================== */
   function getMatchingApps() {
     const q = state.query.trim().toLowerCase();
@@ -111,13 +220,17 @@
       if (!catMatch) return false;
       if (!q) return true;
 
+      const allNames = Object.values(app.name || {});
+      const allShort = Object.values(app.shortName || {});
+      const allCats = Object.values(app.categoryLabel || {});
+      const allTags = Object.values(app.tagline || {});
+
       const haystack = [
-        app.name,
-        app.shortName,
+        ...allNames,
+        ...allShort,
+        ...allCats,
+        ...allTags,
         app.domain,
-        app.categoryLabel,
-        app.tagline,
-        app.description,
         ...(app.keywords || [])
       ]
         .join(' ')
@@ -204,29 +317,33 @@
 
   function updateEcosystemReadout(hoveredApp, countOverride) {
     if (!ecoBigNum || !ecoUnitMain || !ecoUnitSub || !ecoPreviewSubtitle) return;
+    const t = dict();
 
     if (hoveredApp) {
       ecoBigNum.textContent = hoveredApp.number;
-      ecoUnitMain.textContent = hoveredApp.shortName;
-      ecoUnitSub.textContent = 'Klik Buka ↗';
-      ecoPreviewSubtitle.textContent = `${hoveredApp.tagline} · ${hoveredApp.domain}`;
+      ecoUnitMain.textContent = localized(hoveredApp.shortName);
+      ecoUnitSub.textContent = t.ecoHoverOpen || 'Klik Buka ↗';
+      ecoPreviewSubtitle.textContent = `${localized(hoveredApp.tagline)} · ${hoveredApp.domain}`;
       return;
     }
 
     const activeCount = typeof countOverride === 'number' ? countOverride : getMatchingApps().length;
     ecoBigNum.textContent = String(activeCount);
-    ecoUnitMain.textContent = 'Apps';
-    ecoUnitSub.textContent = state.category === 'all' && !state.query ? 'Online' : 'Cocok';
+    ecoUnitMain.textContent = t.ecoUnitMain || 'Apps';
+    ecoUnitSub.textContent = state.category === 'all' && !state.query
+      ? (t.ecoUnitOnline || 'Online')
+      : (t.ecoUnitMatch || 'Cocok');
 
     const labelMap = {
-      all: 'Pilih bar di bawah atau kartu mana saja untuk akses langsung',
-      operasional: 'Menampilkan aplikasi divisi Operasional & Manajemen Aset',
-      'it-infra': 'Menampilkan aplikasi divisi IT, Ticketing, Datacenter & DNS',
-      'hr-arsip': 'Menampilkan aplikasi divisi HR, Rekrutmen & Arsip Digital'
+      all: t.ecoSubAll,
+      operasional: t.ecoSubOps,
+      'it-infra': t.ecoSubIt,
+      'hr-arsip': t.ecoSubHr
     };
-    ecoPreviewSubtitle.textContent = state.query.trim()
-      ? `Hasil pencarian "${state.query.trim()}" (${activeCount} aplikasi)`
-      : (labelMap[state.category] || labelMap.all);
+    const trimmed = state.query.trim();
+    ecoPreviewSubtitle.textContent = trimmed && typeof t.ecoSearchResult === 'function'
+      ? t.ecoSearchResult(trimmed, activeCount)
+      : (labelMap[state.category] || t.ecoSubAll || '');
   }
 
   function setCategory(nextCategory) {
@@ -311,11 +428,20 @@
      6. EVENT BINDINGS & KEYBOARD SHORTCUTS
      ======================================================================== */
   function bindEvents() {
+    // Language Switcher Buttons (ID / EN / 中文)
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.dataset.lang;
+        if (nextLang && nextLang !== state.lang) {
+          setLanguage(nextLang, true);
+        }
+      });
+    });
+
     // Mini 2x2 Category Filter Tiles
     miniTiles.forEach((tile) => {
       tile.addEventListener('click', () => {
         const next = tile.dataset.filter;
-        // Toggle back to 'all' if clicking an already-active non-all filter
         setCategory(state.category === next && next !== 'all' ? 'all' : next);
       });
     });
@@ -451,11 +577,11 @@
   /* ========================================================================
      INIT
      ======================================================================== */
-  buildEcosystemBars();
+  loadLanguagePreference();
   loadNewTabPreference();
   setupCardSpotlights();
   bindEvents();
   updateClock();
   window.setInterval(updateClock, 15000);
-  applyFilters();
+  setLanguage(state.lang, false);
 })();
