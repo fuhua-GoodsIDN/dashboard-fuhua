@@ -1,0 +1,17 @@
+{
+  "name": "Fuhua Enterprise Dashboard",
+  "short_name": "Fuhua Portal",
+  "description": "Portal Dashboard Terpadu Ekosistem Aplikasi Fuhua Goods",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#17181B",
+  "theme_color": "#17181B",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
