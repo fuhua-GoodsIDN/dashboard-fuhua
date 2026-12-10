@@ -35,7 +35,7 @@ window.FUHUA_I18N = {
 
     catItDepart: 'IT Depart',
     app3Title: 'IT Ticketing System',
-    app3Kpi: 'Helpdesk 24/7',
+    app3Kpi: 'Helpdesk & ITSM',
     app3Cta: 'Buka IT Ticketing',
 
     catHrKarir: 'HR & Karir',
@@ -76,7 +76,7 @@ window.FUHUA_I18N = {
     ecoSubHr: 'Menampilkan aplikasi divisi HR, Rekrutmen & Arsip Digital',
     ecoSearchResult: (q, n) => `Hasil pencarian "${q}" (${n} aplikasi)`,
 
-    footerBrand: 'Fuhua Goods',
+    footerBrand: 'PT. Fuhua Travel Goods Indonesia',
     footerTitle: 'Portal Dashboard Aplikasi Terintegrasi',
     footerHint: 'Klik kartu mana saja untuk langsung menuju aplikasi tujuan',
     openAppAria: (name, domain) => `Buka ${name} di ${domain}`
@@ -114,7 +114,7 @@ window.FUHUA_I18N = {
 
     catItDepart: 'IT Dept',
     app3Title: 'IT Ticketing System',
-    app3Kpi: '24/7 IT Helpdesk',
+    app3Kpi: 'Helpdesk & ITSM',
     app3Cta: 'Open IT Ticketing',
 
     catHrKarir: 'HR & Careers',
@@ -155,7 +155,7 @@ window.FUHUA_I18N = {
     ecoSubHr: 'Showing HR, Recruitment & Digital Archive applications',
     ecoSearchResult: (q, n) => `Search results for "${q}" (${n} ${n === 1 ? 'app' : 'apps'})`,
 
-    footerBrand: 'Fuhua Goods',
+    footerBrand: 'PT. Fuhua Travel Goods Indonesia',
     footerTitle: 'Integrated Enterprise Application Portal',
     footerHint: 'Click any card to navigate directly to the application',
     openAppAria: (name, domain) => `Open ${name} at ${domain}`
@@ -193,7 +193,7 @@ window.FUHUA_I18N = {
 
     catItDepart: 'IT 部门',
     app3Title: 'IT 工单支持系统',
-    app3Kpi: '7×24 小时服务台',
+    app3Kpi: 'IT 服务台与 ITSM',
     app3Cta: '打开 IT 工单',
 
     catHrKarir: '人事与招聘',
@@ -234,7 +234,7 @@ window.FUHUA_I18N = {
     ecoSubHr: '正在显示人事招聘与数字档案类应用',
     ecoSearchResult: (q, n) => `“${q}” 的搜索结果（共 ${n} 个应用）`,
 
-    footerBrand: '富华箱包 Fuhua Goods',
+    footerBrand: '印尼富华旅行用品有限公司',
     footerTitle: '企业一体化应用门户仪表盘',
     footerHint: '点击任意卡片即可直接进入目标系统',
     openAppAria: (name, domain) => `打开 ${name}（${domain}）`

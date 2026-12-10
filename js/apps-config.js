@@ -108,14 +108,14 @@ window.FUHUA_APPS = [
       zh: 'IT 运维'
     },
     tagline: {
-      id: 'Helpdesk & Dukungan Teknis IT 24/7',
-      en: '24/7 IT Helpdesk & Technical Support',
-      zh: '7×24 小时 IT 服务台与技术支持'
+      id: 'Helpdesk & ITSM — Dukungan Teknis IT',
+      en: 'Helpdesk & ITSM — IT Technical Support',
+      zh: 'IT 服务台与 ITSM 技术支持'
     },
     barHeight: 62,
     barTone: 'pale',
     keywords: [
-      'it', 'ticketing', 'tiket', 'helpdesk', 'support', 'kendala', 'gangguan', 'service', 'depart', 'dept',
+      'it', 'ticketing', 'tiket', 'helpdesk', 'itsm', 'support', 'kendala', 'gangguan', 'service', 'depart', 'dept',
       '工单', '报修', '服务台', '技术支持', '故障', '运维'
     ]
   },
