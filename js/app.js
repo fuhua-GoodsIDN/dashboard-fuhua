@@ -16,7 +16,7 @@
     lang: 'id',
     category: 'all',
     query: '',
-    newTab: false,
+    newTab: true,
     hoveredBarAppId: null
   };
 
@@ -366,16 +366,16 @@
   }
 
   /* ========================================================================
-     3. DIRECT REDIRECT / NEW TAB MODE (Default: Direct Redirect)
+     3. NEW TAB MODE (Default: Always Active on System Open)
      ======================================================================== */
   function loadNewTabPreference() {
+    state.newTab = true;
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY_NEWTAB);
-      state.newTab = saved === 'true';
+      window.localStorage.removeItem(STORAGE_KEY_NEWTAB);
     } catch (_) {
-      state.newTab = false;
+      // Ignore storage restrictions
     }
-    if (newTabToggle) newTabToggle.checked = state.newTab;
+    if (newTabToggle) newTabToggle.checked = true;
     applyLinkTargets();
   }
 
@@ -544,15 +544,10 @@
       }
     });
 
-    // New Tab Mode Toggle
+    // New Tab Mode Toggle (Active by default every time dashboard opens; user can still toggle per session)
     if (newTabToggle) {
       newTabToggle.addEventListener('change', (e) => {
         state.newTab = Boolean(e.target.checked);
-        try {
-          window.localStorage.setItem(STORAGE_KEY_NEWTAB, String(state.newTab));
-        } catch (_) {
-          // Ignore storage restrictions
-        }
         applyLinkTargets();
       });
     }
