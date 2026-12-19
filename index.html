@@ -1,13 +1,25 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#16171A">
+  <meta name="theme-color" id="metaThemeColor" content="#111216">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Portal Dashboard Web Resmi Fuhua — Akses langsung ke Asset Manager, Arsip Digital, IT Ticketing, Job Application, Datacenter, dan IT Inventory DNS System.">
   <title>Fuhua Dashboard — Portal Aplikasi Perusahaan</title>
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem('fuhua_portal_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          var meta = document.getElementById('metaThemeColor');
+          if (meta) meta.setAttribute('content', saved === 'light' ? '#ECEFF4' : '#111216');
+        }
+      } catch (_) {}
+    })();
+  </script>
   <link rel="icon" type="image/png" href="assets/images/logo-fuhua-icon.png">
   <link rel="apple-touch-icon" href="assets/images/logo-fuhua-icon.png">
   <link rel="manifest" href="manifest.json">
@@ -54,8 +66,22 @@
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </div>
 
-      <!-- Right Controls: Language Switcher + Direct/New Tab Switch + Live Clock -->
+      <!-- Right Controls: Theme Switcher + Language Switcher + New Tab Switch + Live Clock -->
       <div class="top-controls">
+        <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Pilih tema tampilan">
+          <button type="button" class="theme-btn is-active" data-theme-value="dark" aria-pressed="true" title="Mode Gelap" aria-label="Mode Gelap">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M15.2 10.65A6.5 6.5 0 0 1 7.35 2.8a6.5 6.5 0 1 0 7.85 7.85Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="theme-btn" data-theme-value="light" aria-pressed="false" title="Mode Terang" aria-label="Mode Terang">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="3.25" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M9 2.25v1.3M9 14.45v1.3M2.25 9h1.3M14.45 9h1.3M4.23 4.23l.92.92M12.85 12.85l.92.92M13.77 4.23l-.92.92M5.15 12.85l-.92.92" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
         <div class="lang-switcher" role="group" aria-label="Language selector / Pilih Bahasa / 语言选择">
           <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>

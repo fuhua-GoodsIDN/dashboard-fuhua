@@ -10,10 +10,13 @@
   const I18N = window.FUHUA_I18N || {};
   const STORAGE_KEY_NEWTAB = 'fuhua_portal_new_tab';
   const STORAGE_KEY_LANG = 'fuhua_portal_lang';
+  const STORAGE_KEY_THEME = 'fuhua_portal_theme';
   const SUPPORTED_LANGS = ['id', 'en', 'zh'];
+  const SUPPORTED_THEMES = ['dark', 'light'];
 
   const state = {
     lang: 'id',
+    theme: 'dark',
     category: 'all',
     query: '',
     newTab: true,
@@ -25,6 +28,9 @@
   const miniTiles = Array.from(document.querySelectorAll('.mini-tile'));
   const ecoIndBtns = Array.from(document.querySelectorAll('.eco-ind-btn'));
   const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+  const themeSwitcher = document.getElementById('themeSwitcher');
+  const themeButtons = Array.from(document.querySelectorAll('.theme-btn'));
+  const metaThemeColor = document.getElementById('metaThemeColor');
   const divisionDropdown = document.getElementById('divisionDropdown');
   const divisionTrigger = document.getElementById('divisionTrigger');
   const divisionCurrentText = document.getElementById('divisionCurrentText');
@@ -126,6 +132,19 @@
     if (newTabToggle && t.newTabTitle) {
       newTabToggle.setAttribute('aria-label', t.newTabTitle);
     }
+
+    // Update Theme Switcher labels in active language
+    if (themeSwitcher && t.themeGroupAria) {
+      themeSwitcher.setAttribute('aria-label', t.themeGroupAria);
+    }
+    themeButtons.forEach((btn) => {
+      const mode = btn.dataset.themeValue;
+      const label = mode === 'light' ? t.themeLightLabel : t.themeDarkLabel;
+      if (label) {
+        btn.title = label;
+        btn.setAttribute('aria-label', label);
+      }
+    });
 
     // Update app card aria-labels in active language
     appCards.forEach((card) => {
@@ -393,6 +412,58 @@
   }
 
   /* ========================================================================
+     3B. DARK / LIGHT THEME CONTROLLER (Persisted Safely in localStorage)
+     ======================================================================== */
+  let themeTransitionTimer = null;
+
+  function loadThemePreference() {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY_THEME);
+      if (SUPPORTED_THEMES.includes(saved)) {
+        state.theme = saved;
+        return;
+      }
+    } catch (_) {
+      // Ignore storage restrictions
+    }
+    const attrTheme = document.documentElement.getAttribute('data-theme');
+    state.theme = SUPPORTED_THEMES.includes(attrTheme) ? attrTheme : 'dark';
+  }
+
+  function setTheme(nextTheme, persist, animate) {
+    if (!SUPPORTED_THEMES.includes(nextTheme)) return;
+    state.theme = nextTheme;
+
+    if (animate && !reducedMotionMedia.matches) {
+      document.documentElement.classList.add('theme-transitioning');
+      if (themeTransitionTimer) window.clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = window.setTimeout(() => {
+        document.documentElement.classList.remove('theme-transitioning');
+      }, 300);
+    }
+
+    document.documentElement.setAttribute('data-theme', nextTheme);
+
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', nextTheme === 'light' ? '#ECEFF4' : '#111216');
+    }
+
+    themeButtons.forEach((btn) => {
+      const active = btn.dataset.themeValue === nextTheme;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_THEME, nextTheme);
+      } catch (_) {
+        // Ignore storage restrictions
+      }
+    }
+  }
+
+  /* ========================================================================
      4. SUBTLE CURSOR SPOTLIGHT ON DESKTOP POINTERS
      ======================================================================== */
   function setupCardSpotlights() {
@@ -428,6 +499,16 @@
      6. EVENT BINDINGS & KEYBOARD SHORTCUTS
      ======================================================================== */
   function bindEvents() {
+    // Dark / Light Theme Switcher Buttons
+    themeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextTheme = btn.dataset.themeValue;
+        if (nextTheme && nextTheme !== state.theme) {
+          setTheme(nextTheme, true, true);
+        }
+      });
+    });
+
     // Language Switcher Buttons (ID / EN / 中文)
     langButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -572,6 +653,8 @@
   /* ========================================================================
      INIT
      ======================================================================== */
+  loadThemePreference();
+  setTheme(state.theme, false, false);
   loadLanguagePreference();
   loadNewTabPreference();
   setupCardSpotlights();
